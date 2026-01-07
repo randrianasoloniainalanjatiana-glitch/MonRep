@@ -73,7 +73,10 @@ def home():
         # Affichage des résultats
         if not df_produits.empty:
             datas = df_produits.to_json(orient='records')
-            return jsonify(datas)
+
+            data =jsonify(datas)
+    
+            return  eval(data)
         else:
             print("Aucun produit trouvé.")
     

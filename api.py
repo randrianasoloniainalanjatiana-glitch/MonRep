@@ -1,4 +1,4 @@
-from flask import Flask,jsonify
+from flask import Flask, json,jsonify
 from flask_cors import CORS
 import praw
 import os
@@ -69,14 +69,13 @@ def home():
         target_subreddits = "hardwareswap+appleswap" 
 
         df_produits = scrape_reddit_products(search_query, target_subreddits, limit=50)
-
+    
         # Affichage des résultats
         if not df_produits.empty:
-            datas = df_produits.to_json(orient='records')
-
-            data =jsonify(datas)
-    
-            return  eval(data)
+            # datas = df_produits.to_json(orient='records')
+            datas = df_produits.to_dict(orient='records')
+            return jsonify(datas)
+            
         else:
             print("Aucun produit trouvé.")
     
